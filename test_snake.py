@@ -1,10 +1,15 @@
 import random
 import unittest
-from snake import Game, UP, LEFT, RIGHT
+from snake import Game, UP, LEFT, RIGHT, board_size
 
 class SnakeTests(unittest.TestCase):
     def setUp(self):
         self.game = Game(8, 12, random.Random(42))
+
+    def test_board_fills_terminal(self):
+        self.assertEqual(board_size(40, 120), (35, 59))
+        self.assertEqual(board_size(55, 180), (50, 89))
+        self.assertEqual(board_size(15, 34), (10, 16))
 
     def test_move(self):
         old = self.game.snake[0]

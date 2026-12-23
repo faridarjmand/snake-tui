@@ -78,6 +78,11 @@ def centered(win, y, text, attr=0):
     safe_write(win, y, max(0, (cols - len(text)) // 2), text, attr)
 
 
+def board_size(rows, cols):
+    """Use all available terminal space, leaving room for HUD and borders."""
+    return rows - 5, (cols - 2) // 2
+
+
 def main(stdscr):
     try:
         curses.curs_set(0)
@@ -115,8 +120,8 @@ def main(stdscr):
             next_tick = time.monotonic()
             continue
 
-        height, width = min(rows - 6, 24), min((cols - 6) // 2, 36)
-        if game is None or game.height > height or game.width > width or key in (ord("r"), ord("R")):
+        height, width = board_size(rows, cols)
+        if game is None or game.height != height or game.width != width or key in (ord("r"), ord("R")):
             game = Game(height, width)
             paused, pending = False, None
             next_tick = time.monotonic() + game.delay
