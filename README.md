@@ -1,24 +1,88 @@
-# Snake TUI
+<div align="center">
 
-A classic Nokia-style Snake game written in Python for the terminal. No third-party dependencies on macOS and Linux.
+# 🐍 Snake TUI
 
-## Play
+**Nokia nostalgia, straight in your terminal.**
+
+A retro Snake game written in pure Python, with a fullscreen, keyboard-driven terminal interface. No game engine. No extra dependencies on macOS or Linux.
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Interface](https://img.shields.io/badge/UI-curses-20a65a)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-20a65a)
+
+![Snake TUI gameplay](docs/gameplay.svg)
+
+*Captured from a live game running in an 80 × 26 terminal.*
+
+</div>
+
+## Features
+
+- Classic Snake gameplay with increasing difficulty as your score grows.
+- Responsive game board that fills the terminal window.
+- Retro green terminal graphics with a golden food marker.
+- Session best score, pause, restart, and win/game-over states.
+- Arrow keys and WASD support, with no external packages on macOS/Linux.
+
+## Quick start
+
+Requires **Python 3.10+** and a terminal at least **34 columns × 15 rows**.
 
 ```bash
-git clone https://github.com/faridarjmand/snake-tui.git
-cd snake-tui
+git clone https://github.com/faridarjmand/snake-tui.git ~/snake-tui
+cd ~/snake-tui
 python3 snake.py
 ```
 
-Requires Python 3.10+ and a terminal at least 34 columns by 15 rows. On Windows, install `windows-curses` or run in WSL.
+On Windows, use WSL or install `windows-curses` with `python -m pip install windows-curses` and run the game with `python snake.py`.
 
-- Arrow keys or **WASD**: steer
-- **P** or **Space**: pause/resume
-- **R**: restart
-- **Q** or **Esc**: quit
+## Run from anywhere
 
-The board fills your terminal window automatically. Resizing starts a new round while preserving your session best.
+Make Snake a shell command so you can launch it without changing directories. Add this alias to your shell configuration (adjust the path if you cloned it somewhere else):
 
-Eat food to grow and earn points. Avoid walls and your own body. The game accelerates as your score increases. Best score is kept for the current session.
+**Bash** (`~/.bashrc`):
 
-Run tests with `python3 -m unittest -v`.
+```bash
+cat >> ~/.bashrc <<'SNAKE'
+alias snake='python3 "$HOME/snake-tui/snake.py"'
+SNAKE
+source ~/.bashrc
+```
+
+**Zsh** (`~/.zshrc`, the default shell on modern macOS):
+
+```zsh
+cat >> ~/.zshrc <<'SNAKE'
+alias snake='python3 "$HOME/snake-tui/snake.py"'
+SNAKE
+source ~/.zshrc
+```
+
+Then, from any directory:
+
+```bash
+snake
+```
+
+If your project is already at `~/project/snake-tui`, use `$HOME/project/snake-tui/snake.py` in the alias instead. For Bash login shells on macOS, make sure your `~/.bash_profile` sources `~/.bashrc`, or place the alias directly in `~/.bash_profile`.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| `↑` `↓` `←` `→` / `w` `a` `s` `d` | Move |
+| `P` or `Space` | Pause / resume |
+| `R` | Restart the round |
+| `Q` or `Esc` | Quit |
+
+Eat the food (`**`) to grow your snake (`@@` / `[]`) and earn points. Avoid walls and your own body. The game accelerates as you score. Resize your terminal for a bigger board; resizing starts a new round but preserves your session best.
+
+## Development
+
+```bash
+python3 -m unittest -v
+```
+
+Read [the development guide](docs/DEVELOPMENT.md) for the architecture and test coverage. See [the changelog](CHANGELOG.md) for updates.
+
+If this brings back memories of the old Nokia Snake, a ⭐ is always appreciated!
