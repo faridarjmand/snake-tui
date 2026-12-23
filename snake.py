@@ -80,7 +80,7 @@ def centered(win, y, text, attr=0):
 
 def board_size(rows, cols):
     """Use all available terminal space, leaving room for HUD and borders."""
-    return rows - 5, (cols - 2) // 2
+    return rows - 6, (cols - 2) // 2
 
 
 def main(stdscr):
@@ -156,6 +156,7 @@ def main(stdscr):
             safe_write(stdscr, top + 1 + y, left + 1 + x * 2, "**", food_color | curses.A_BOLD)
 
         centered(stdscr, top + game.height + 2, "Arrows / WASD   P pause   R restart   Q quit")
+        centered(stdscr, rows - 1, "Created by Farid Arjmand Manesh", curses.A_DIM)
         if game.state != "playing":
             centered(stdscr, top + game.height // 2, " YOU WIN!  Press R " if game.state == "won" else " GAME OVER  Press R ", curses.A_REVERSE | curses.A_BOLD)
         elif paused:

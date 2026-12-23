@@ -86,3 +86,9 @@ python3 -m unittest -v
 Read [the development guide](docs/DEVELOPMENT.md) for the architecture and test coverage. See [the changelog](CHANGELOG.md) for updates.
 
 If this brings back memories of the old Nokia Snake, a ⭐ is always appreciated!
+
+## Creator
+
+**Farid Arjmand Manesh** · DevOps, SRE & Platform Engineering
+
+[Website](https://farid.wtf/) · [Interactive portfolio](https://faridarjmand.github.io/) · [LinkedIn](https://www.linkedin.com/in/faridarjmand/) · [GitHub](https://github.com/faridarjmand)
