@@ -73,6 +73,7 @@ If your project is already at `~/project/snake-tui`, use `$HOME/project/snake-tu
 | `↑` `↓` `←` `→` / `w` `a` `s` `d` | Move |
 | `P` or `Space` | Pause / resume |
 | `R` | Restart the round |
+| `L` / `G` / `F` | Open LinkedIn / GitHub / website (pauses gameplay) |
 | `Q` or `Esc` | Quit |
 
 Eat the food (`**`) to grow your snake (`@@` / `[]`) and earn points. Avoid walls and your own body. The game accelerates as you score. Resize your terminal for a bigger board; resizing starts a new round but preserves your session best.

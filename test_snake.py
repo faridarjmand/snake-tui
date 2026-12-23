@@ -1,15 +1,29 @@
 import random
 import unittest
+from unittest.mock import patch
+from snake import open_profile, profile_lines
 from snake import Game, UP, LEFT, RIGHT, board_size
 
 class SnakeTests(unittest.TestCase):
+    def test_profile_shortcuts(self):
+        with patch("snake.webbrowser.open_new_tab") as open_tab:
+            self.assertTrue(open_profile(ord("L")))
+            open_tab.assert_called_with("https://www.linkedin.com/in/faridarjmand/")
+            self.assertTrue(open_profile(ord("g")))
+            open_tab.assert_called_with("https://github.com/faridarjmand")
+            self.assertTrue(open_profile(ord("f")))
+            open_tab.assert_called_with("https://farid.wtf/")
+            self.assertFalse(open_profile(-1))
+            self.assertFalse(open_profile(ord("p")))
+            self.assertTrue(all(len(line) < 34 for line in profile_lines(34)))
+
     def setUp(self):
         self.game = Game(8, 12, random.Random(42))
 
     def test_board_fills_terminal(self):
-        self.assertEqual(board_size(40, 120), (34, 59))
-        self.assertEqual(board_size(55, 180), (49, 89))
-        self.assertEqual(board_size(15, 34), (9, 16))
+        self.assertEqual(board_size(40, 120), (31, 59))
+        self.assertEqual(board_size(55, 180), (46, 89))
+        self.assertEqual(board_size(15, 34), (6, 16))
 
     def test_move(self):
         old = self.game.snake[0]

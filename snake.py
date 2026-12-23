@@ -3,6 +3,7 @@
 import curses
 import random
 import time
+import webbrowser
 from dataclasses import dataclass, field
 
 Point = tuple[int, int]
@@ -10,6 +11,30 @@ UP, DOWN, LEFT, RIGHT = (-1, 0), (1, 0), (0, -1), (0, 1)
 DIRECTIONS = {curses.KEY_UP: UP, curses.KEY_DOWN: DOWN, curses.KEY_LEFT: LEFT,
               curses.KEY_RIGHT: RIGHT, ord("w"): UP, ord("s"): DOWN,
               ord("a"): LEFT, ord("d"): RIGHT}
+
+
+PROFILE_LINKS = {
+    "l": ("LinkedIn", "https://www.linkedin.com/in/faridarjmand/", "linkedin.com/in/faridarjmand"),
+    "g": ("GitHub", "https://github.com/faridarjmand", "github.com/faridarjmand"),
+    "f": ("Website", "https://farid.wtf/", "farid.wtf"),
+}
+
+def open_profile(key):
+    if key < 0 or key > 255:
+        return False
+    info = PROFILE_LINKS.get(chr(key).lower())
+    if info is None:
+        return False
+    try:
+        webbrowser.open_new_tab(info[1])
+    except (webbrowser.Error, OSError):
+        pass  # The visible URL remains available if no browser is configured.
+    return True
+
+def profile_lines(cols):
+    for key, (_, url, short) in PROFILE_LINKS.items():
+        prefix = f"[{key.upper()}] "
+        yield prefix + (url if len(prefix + url) < cols else short)
 
 
 @dataclass
@@ -80,7 +105,7 @@ def centered(win, y, text, attr=0):
 
 def board_size(rows, cols):
     """Use all available terminal space, leaving room for HUD and borders."""
-    return rows - 6, (cols - 2) // 2
+    return rows - 9, (cols - 2) // 2
 
 
 def main(stdscr):
@@ -126,6 +151,9 @@ def main(stdscr):
             paused, pending = False, None
             next_tick = time.monotonic() + game.delay
 
+        if open_profile(key):
+            paused = True
+            next_tick = time.monotonic() + game.delay
         if key in (ord("p"), ord(" ")):
             paused = not paused
             next_tick = time.monotonic() + game.delay
@@ -156,7 +184,9 @@ def main(stdscr):
             safe_write(stdscr, top + 1 + y, left + 1 + x * 2, "**", food_color | curses.A_BOLD)
 
         centered(stdscr, top + game.height + 2, "Arrows / WASD   P pause   R restart   Q quit")
-        centered(stdscr, rows - 1, "Created by Farid Arjmand Manesh", curses.A_DIM)
+        centered(stdscr, rows - 4, "Created by Farid Arjmand Manesh", curses.A_DIM)
+        for index, line in enumerate(profile_lines(cols)):
+            centered(stdscr, rows - 3 + index, line, green | curses.A_UNDERLINE)
         if game.state != "playing":
             centered(stdscr, top + game.height // 2, " YOU WIN!  Press R " if game.state == "won" else " GAME OVER  Press R ", curses.A_REVERSE | curses.A_BOLD)
         elif paused:
