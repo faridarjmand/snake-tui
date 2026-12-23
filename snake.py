@@ -102,9 +102,11 @@ def main(stdscr):
     pending = None
     next_tick = time.monotonic()
     while True:
+        # getch() may implicitly refresh a modified window in curses.
+        # Read input before erasing so the previous frame stays visible.
+        key = stdscr.getch()
         rows, cols = stdscr.getmaxyx()
         stdscr.erase()
-        key = stdscr.getch()
         if key in (ord("q"), 27):
             return
         if rows < 15 or cols < 34:
